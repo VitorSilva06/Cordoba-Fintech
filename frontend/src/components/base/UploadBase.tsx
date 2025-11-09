@@ -4,6 +4,7 @@ import { Button } from '../ui/button';
 import { Upload, FileSpreadsheet, X, CheckCircle, AlertCircle, Download } from 'lucide-react';
 import { Progress } from '../ui/progress';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
+import { toast } from 'sonner';
 
 interface PreviewData {
   cpf: string;
@@ -109,11 +110,36 @@ export function UploadBase() {
             valid: mockData.length - 1,
             invalid: 1
           });
+          // Mostrar mensagem de sucesso
+          toast.success('Arquivo inserido com sucesso!', {
+            description: `${mockData.length} registros importados e validados.`,
+            duration: 5000,
+          });
           return 100;
         }
         return prev + 10;
       });
     }, 300);
+  };
+
+  // Função para simular inserção rápida de arquivo (sem selecionar)
+  const handleQuickInsert = () => {
+    // Criar um arquivo fake
+    const fakeFile = new File(
+      ['CPF/CNPJ,Nome,Telefone,E-mail,Valor,Data Vencimento\n123.456.789-00,João Silva,(31) 98765-4321,joao@email.com,1250.00,15/03/2025'],
+      'base_importacao.csv',
+      { type: 'text/csv' }
+    );
+    
+    setFile(fakeFile);
+    setUploadComplete(false);
+    setPreviewData([]);
+    setValidationResults(null);
+    
+    // Simular upload automático após 500ms
+    setTimeout(() => {
+      handleUpload();
+    }, 500);
   };
 
   const downloadTemplate = () => {
@@ -141,15 +167,25 @@ export function UploadBase() {
         <CardHeader>
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <CardTitle className="text-[#FFC107]">Carregar Arquivo</CardTitle>
-            <Button
-              onClick={downloadTemplate}
-              variant="outline"
-              size="sm"
-              className="border-[#A8FFF0]/30 text-[#A8FFF0] hover:bg-[#A8FFF0]/10 w-full sm:w-auto"
-            >
-              <Download className="w-4 h-4 mr-2" />
-              Baixar Template
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+              <Button
+                onClick={handleQuickInsert}
+                size="sm"
+                className="bg-[#FFC107] hover:bg-[#FFD54F] text-[#1E1E1E] w-full sm:w-auto"
+              >
+                <Upload className="w-4 h-4 mr-2" />
+                Inserir Arquivo
+              </Button>
+              <Button
+                onClick={downloadTemplate}
+                variant="outline"
+                size="sm"
+                className="border-[#A8FFF0]/30 text-[#A8FFF0] hover:bg-[#A8FFF0]/10 w-full sm:w-auto"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                Baixar Template
+              </Button>
+            </div>
           </div>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -230,7 +266,7 @@ export function UploadBase() {
               <Card className="bg-[#2E1C80] border-[#A8FFF0]/40">
                 <CardContent className="pt-6">
                   <div className="flex items-start gap-3 mb-4">
-                    <CheckCircle className="w-8 h-8 text-[#A8FFF0] flex-shrink-0" />
+                    <CheckCircle className="w-8 h-8 text-[#FFC107] flex-shrink-0" />
                     <div className="flex-1">
                       <p className="text-[#A8FFF0] font-semibold">Upload concluído com sucesso!</p>
                       <p className="text-[#A8FFF0]/70 text-sm mt-1">Validação automática realizada</p>

@@ -24,7 +24,8 @@ import {
   SelectValue,
 } from "../ui/select";
 import { Checkbox } from "../ui/checkbox";
-import plataformaCordoba from "figma:asset/596a17122c02a7c883bc0b19d850e184052b8656.png";
+import plataformaCordoba from "../../assets/sistemaTela.png";
+import meninaComFoguete from '../../assets/meninaComFoguete.png';
 
 interface LandingPageProps {
   onNavigateToLogin: () => void;
@@ -241,9 +242,8 @@ export function LandingPage({
             </div>
             <div className="flex justify-center">
               <ImageWithFallback
-                src="https://images.unsplash.com/photo-1630487656049-6db93a53a7e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMHRlYW0lMjBtZWV0aW5nJTIwb2ZmaWNlfGVufDF8fHx8MTc2MjM4NjY1Nnww&ixlib=rb-4.1.0&q=80&w=1080"
-                alt="Equipe Córdoba Fintech"
-                className="max-w-full h-auto rounded-lg shadow-2xl"
+                src={meninaComFoguete}
+                alt="Menina com foguete"
               />
             </div>
           </div>

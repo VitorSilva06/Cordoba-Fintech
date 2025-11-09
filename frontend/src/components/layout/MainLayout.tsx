@@ -155,7 +155,7 @@ export function MainLayout({ userProfile, onLogout }: MainLayoutProps) {
   };
 
   return (
-    <div className="flex h-screen bg-[#2E1C80]">
+    <div className="flex h-screen bg-[#2E1C80] overflow-hidden">
       <Sidebar 
         activeScreen={activeScreen} 
         setActiveScreen={setActiveScreen}
@@ -163,14 +163,16 @@ export function MainLayout({ userProfile, onLogout }: MainLayoutProps) {
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden min-w-0">
         <Header 
           userProfile={userProfile} 
           onLogout={onLogout}
           onMenuToggle={() => setSidebarOpen(!sidebarOpen)}
         />
-        <main className="flex-1 overflow-auto bg-[#2E1C80]">
-          {renderContent()}
+        <main className="flex-1 overflow-y-auto bg-[#2E1C80] min-h-0">
+          <div className="min-h-full">
+            {renderContent()}
+          </div>
         </main>
       </div>
     </div>

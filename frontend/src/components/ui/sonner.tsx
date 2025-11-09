@@ -1,22 +1,37 @@
 "use client";
 
-import { useTheme } from "next-themes@0.4.6";
-import { Toaster as Sonner, ToasterProps } from "sonner@2.0.3";
+import { Toaster as Sonner, ToasterProps } from "sonner";
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme();
-
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      theme="dark"
       className="toaster group"
       style={
         {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
+          "--normal-bg": "#2E1C80",
+          "--normal-text": "#A8FFF0",
+          "--normal-border": "rgba(168, 255, 240, 0.3)",
         } as React.CSSProperties
       }
+      toastOptions={{
+        style: {
+          background: "#2E1C80",
+          border: "1px solid rgba(168, 255, 240, 0.3)",
+          color: "#A8FFF0",
+        },
+        success: {
+          iconTheme: {
+            primary: "#FFC107",
+            secondary: "#1E1E1E",
+          },
+          style: {
+            background: "#2E1C80",
+            border: "1px solid rgba(255, 193, 7, 0.4)",
+            color: "#A8FFF0",
+          },
+        },
+      }}
       {...props}
     />
   );

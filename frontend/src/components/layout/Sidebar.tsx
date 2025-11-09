@@ -209,10 +209,10 @@ export function Sidebar({ activeScreen, setActiveScreen, userProfile, isOpen, on
       
       {/* Sidebar */}
       <div className={cn(
-        "fixed lg:static inset-y-0 left-0 z-50 w-64 md:w-72 lg:w-64 bg-[#2E1C80] flex flex-col transition-transform duration-300 lg:translate-x-0",
+        "fixed lg:static inset-y-0 left-0 z-50 w-64 md:w-72 lg:w-64 bg-[#2E1C80] flex flex-col h-screen transition-transform duration-300 lg:translate-x-0",
         isOpen ? "translate-x-0" : "-translate-x-full"
       )}>
-        <div className="p-4 md:p-6 border-b border-[#A8FFF0]/20">
+        <div className="p-4 md:p-6 border-b border-[#A8FFF0]/20 flex-shrink-0">
           <div className="flex items-start justify-between">
             <div className="flex flex-col gap-1 flex-1">
               <h1 className="text-[#FFC107] text-base md:text-lg">CÓRDOBA FINTECH</h1>
@@ -229,11 +229,15 @@ export function Sidebar({ activeScreen, setActiveScreen, userProfile, isOpen, on
             )}
           </div>
         </div>
-        <ScrollArea className="flex-1 px-2 md:px-3 py-4">
-          <nav className="space-y-1">
-            {menuItems.map(item => renderMenuItem(item))}
-          </nav>
-        </ScrollArea>
+        <div className="flex-1 min-h-0 overflow-hidden">
+          <ScrollArea className="h-full">
+            <div className="px-2 md:px-3 py-4">
+              <nav className="space-y-1">
+                {menuItems.map(item => renderMenuItem(item))}
+              </nav>
+            </div>
+          </ScrollArea>
+        </div>
       </div>
     </>
   );
